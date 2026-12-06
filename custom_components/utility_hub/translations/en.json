@@ -9,7 +9,7 @@
           "token": "API token"
         },
         "data_description": {
-          "url": "e.g. https://utilities.example.lan"
+          "url": "e.g. {example_url}"
         }
       },
       "reauth_confirm": {

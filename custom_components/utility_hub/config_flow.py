@@ -27,6 +27,9 @@ async def _validate(hass, url: str, token: str) -> tuple[dict[str, str], dict | 
         return {"base": "cannot_connect"}, None
 
 
+EXAMPLE_URL = "https://utilities.example.lan"
+
+
 class UtilityHubConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
 
@@ -45,6 +48,7 @@ class UtilityHubConfigFlow(ConfigFlow, domain=DOMAIN):
             data_schema=self.add_suggested_values_to_schema(
                 vol.Schema({vol.Required(CONF_URL): str, vol.Required(CONF_TOKEN): str}), user_input),
             errors=errors,
+            description_placeholders={"example_url": EXAMPLE_URL},
         )
 
     async def async_step_reconfigure(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
