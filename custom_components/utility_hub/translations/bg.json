@@ -26,6 +26,10 @@
           "url": "Адрес",
           "token": "API token"
         }
+      },
+      "hassio_confirm": {
+        "title": "Utility Hub",
+        "description": "Да се добави ли Utility Hub от app-а {addon}?"
       }
     },
     "error": {

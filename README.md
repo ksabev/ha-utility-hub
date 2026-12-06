@@ -64,7 +64,8 @@ Energy dashboard-ът ще ги откаже.
 - **Ръчно:** копирай `custom_components/utility_hub` в `config/custom_components/` и рестартирай Home
   Assistant.
 
-След това: *Settings → Devices & services → Add integration → Utility Hub*. Ако адресът или token-ът се
+Ако Utility Hub работи като app в Home Assistant, integration-ът се появява сам като *Discovered*: натискаш
+*Add* и толкова. Иначе: *Settings → Devices & services → Add integration → Utility Hub*. Ако адресът или token-ът се
 сменят, използвай *Reconfigure*. Entity-тата се запазват.
 
 ## Разработка
@@ -148,7 +149,8 @@ Requires Utility Hub ≥ 0.6 and an API token from its *Настройки → �
 - **Manually:** copy `custom_components/utility_hub` into `config/custom_components/` and restart Home
   Assistant.
 
-Then: *Settings → Devices & services → Add integration → Utility Hub*. If the address or token changes,
+If Utility Hub runs as a Home Assistant app, the integration shows up as *Discovered*: press *Add* and
+you're done. Otherwise: *Settings → Devices & services → Add integration → Utility Hub*. If the address or token changes,
 use *Reconfigure*; entities are kept.
 
 ## Development

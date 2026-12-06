@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-06)
+- Discovered automatically when Utility Hub runs as a Home Assistant app (Supervisor discovery): confirm
+  and the address and API token are filled in; a restarted app with a new token updates the entry
+
 ## 0.2.2 (2026-12-06)
 - GitHub Releases are created automatically from tags (notes from this file)
 

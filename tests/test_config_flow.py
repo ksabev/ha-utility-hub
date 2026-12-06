@@ -73,3 +73,23 @@ async def test_reconfigure_changes_url(hass, hub, aioclient_mock):
     result = await hass.config_entries.flow.async_configure(result["flow_id"], {CONF_URL: URL, CONF_TOKEN: TOKEN})
     assert result["type"] is FlowResultType.ABORT and result["reason"] == "reconfigure_successful"
     assert entry.data == {CONF_URL: URL, CONF_TOKEN: TOKEN} and entry.unique_id == URL.lower()
+
+
+async def test_discovered_from_app(hass, aioclient_mock, payload):
+    from homeassistant.config_entries import SOURCE_HASSIO
+    from homeassistant.helpers.service_info.hassio import HassioServiceInfo
+    app_url = "http://abc123-utility-hub:8080"
+    aioclient_mock.get(f"{app_url}/api/ha", json=payload)
+    info = HassioServiceInfo(config={"host": "abc123-utility-hub", "port": 8080, "token": "uh_app"},
+                             name="Utility Hub", slug="abc123_utility_hub", uuid="1234")
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_HASSIO}, data=info)
+    assert result["step_id"] == "hassio_confirm"
+    result = await hass.config_entries.flow.async_configure(result["flow_id"], {})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"] == {CONF_URL: app_url, CONF_TOKEN: "uh_app"}
+
+    # A restarted app with a new token updates the entry instead of asking again
+    info.config["token"] = "uh_new"
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_HASSIO}, data=info)
+    assert result["type"] is FlowResultType.ABORT and result["reason"] == "already_configured"
+    assert hass.config_entries.async_entries(DOMAIN)[0].data[CONF_TOKEN] == "uh_new"

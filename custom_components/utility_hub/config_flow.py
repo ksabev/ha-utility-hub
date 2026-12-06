@@ -10,6 +10,7 @@ from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFl
 from homeassistant.const import CONF_URL
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.helpers.service_info.hassio import HassioServiceInfo
 
 from .api import UtilityHubAuthError, UtilityHubClient, UtilityHubError
 from .const import CONF_TOKEN, DEFAULT_NIGHT, DOMAIN
@@ -32,6 +33,29 @@ EXAMPLE_URL = "https://utilities.example.lan"
 
 class UtilityHubConfigFlow(ConfigFlow, domain=DOMAIN):
     VERSION = 1
+
+    def __init__(self) -> None:
+        self._discovered: dict[str, str] = {}
+
+    async def async_step_hassio(self, discovery_info: HassioServiceInfo) -> ConfigFlowResult:
+        """The Utility Hub app announced itself (address + API token)."""
+        cfg = discovery_info.config
+        url = f"http://{cfg['host']}:{cfg['port']}"
+        await self.async_set_unique_id(url.lower())
+        self._abort_if_unique_id_configured(updates={CONF_URL: url, CONF_TOKEN: cfg["token"]})
+        self._discovered = {CONF_URL: url, CONF_TOKEN: cfg["token"], "name": discovery_info.name}
+        return await self.async_step_hassio_confirm()
+
+    async def async_step_hassio_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            errors, _ = await _validate(self.hass, self._discovered[CONF_URL], self._discovered[CONF_TOKEN])
+            if not errors:
+                return self.async_create_entry(title="Utility Hub", data={
+                    CONF_URL: self._discovered[CONF_URL], CONF_TOKEN: self._discovered[CONF_TOKEN]})
+        self._set_confirm_only()
+        return self.async_show_form(step_id="hassio_confirm", errors=errors,
+                                    description_placeholders={"addon": self._discovered["name"]})
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         errors: dict[str, str] = {}

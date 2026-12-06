@@ -26,6 +26,10 @@
           "url": "URL",
           "token": "API token"
         }
+      },
+      "hassio_confirm": {
+        "title": "Utility Hub",
+        "description": "Add Utility Hub from the {addon} app?"
       }
     },
     "error": {
