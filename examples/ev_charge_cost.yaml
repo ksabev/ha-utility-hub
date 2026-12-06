@@ -1,0 +1,40 @@
+# EV charging cost per session: example package for config/packages/
+#
+# Each kWh the charger adds is priced at the tariff in effect at that moment
+# (sensor.utility_hub_electricity_price_current_kwh switches day/night), so a
+# session that starts on the day tariff and runs past the night switch is
+# costed correctly. When the charger resets its session counter, the cost
+# starts over.
+#
+# Replace sensor.ev_charger_session_energy with your charger's session energy
+# sensor (kWh, resets for every session; Wallbox calls it "Added energy").
+template:
+  - trigger:
+      - trigger: state
+        entity_id: sensor.ev_charger_session_energy
+    sensor:
+      - name: "EV charge cost"
+        unique_id: utility_hub_ev_charge_cost
+        default_entity_id: sensor.ev_charge_cost
+        unit_of_measurement: "EUR"
+        device_class: monetary
+        icon: mdi:ev-station
+        state: >
+          {% set e = states('sensor.ev_charger_session_energy') %}
+          {% set prev = this.state | float(0) %}
+          {% set last = this.attributes.get('energy_kwh', 0) | float(0) %}
+          {% set price = states('sensor.utility_hub_electricity_price_current_kwh') | float(0) %}
+          {% if not is_number(e) or price == 0 %}
+            {{ prev }}
+          {% elif e | float < last %}
+            {{ (e | float * price) | round(5) }}
+          {% else %}
+            {{ (prev + (e | float - last) * price) | round(5) }}
+          {% endif %}
+        attributes:
+          energy_kwh: >
+            {% set e = states('sensor.ev_charger_session_energy') %}
+            {{ e | float if is_number(e) else this.attributes.get('energy_kwh', 0) }}
+          eur_per_kwh_now: >
+            {{ states('sensor.utility_hub_electricity_price_current_kwh') | float(0) }}
+          tariff_now: "{{ states('sensor.utility_hub_electricity_tariff') }}"

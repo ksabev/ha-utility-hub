@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Utility Hub",
+        "description": "Адресът на Utility Hub и API token-ът от Настройки → Интеграции.",
+        "data": {
+          "url": "Адрес",
+          "token": "API token"
+        },
+        "data_description": {
+          "url": "напр. https://utilities.example.lan"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Нов API token",
+        "description": "Utility Hub на {url} отказа token-а. Постави текущия.",
+        "data": {
+          "token": "API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Utility Hub",
+        "description": "Нов адрес или API token. Entity-тата се запазват.",
+        "data": {
+          "url": "Адрес",
+          "token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Няма връзка с Utility Hub (или е по-стар от 0.5).",
+      "invalid_auth": "API token-ът е отказан."
+    },
+    "abort": {
+      "already_configured": "Този Utility Hub вече е добавен.",
+      "reauth_successful": "Token-ът е обновен.",
+      "reconfigure_successful": "Записано."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Часове на нощната тарифа",
+        "description": "За текущата цена на тока. Летните часове важат при лятно часово време. Формат ЧЧ:ММ.",
+        "data": {
+          "night_winter_start": "Нощна от (зимно време)",
+          "night_winter_end": "Нощна до (зимно време)",
+          "night_summer_start": "Нощна от (лятно време)",
+          "night_summer_end": "Нощна до (лятно време)"
+        }
+      }
+    },
+    "error": {
+      "invalid_time": "Формат ЧЧ:ММ, напр. 22:00"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "electricity_price_day": {
+        "name": "Ток дневна цена"
+      },
+      "electricity_price_night": {
+        "name": "Ток нощна цена"
+      },
+      "electricity_price_average": {
+        "name": "Ток средна цена"
+      },
+      "electricity_price_current": {
+        "name": "Ток цена сега"
+      },
+      "electricity_tariff": {
+        "name": "Ток тарифа",
+        "state": {
+          "day": "Дневна",
+          "night": "Нощна"
+        }
+      },
+      "gas_price": {
+        "name": "Газ цена"
+      },
+      "gas_price_average": {
+        "name": "Газ средна цена"
+      },
+      "water_price": {
+        "name": "Вода цена"
+      },
+      "water_price_average": {
+        "name": "Вода средна цена"
+      },
+      "year_cost": {
+        "name": "Сметки от началото на годината"
+      },
+      "last_update": {
+        "name": "Последно обновяване"
+      },
+      "last_bill": {
+        "name": "Последна сметка"
+      },
+      "last_consumption": {
+        "name": "Последна консумация"
+      },
+      "year_consumption": {
+        "name": "Консумация от началото на годината"
+      },
+      "electricity_price_day_kwh": {
+        "name": "Ток дневна цена за kWh"
+      },
+      "electricity_price_night_kwh": {
+        "name": "Ток нощна цена за kWh"
+      },
+      "electricity_price_average_kwh": {
+        "name": "Ток средна цена за kWh"
+      },
+      "electricity_price_current_kwh": {
+        "name": "Ток цена сега за kWh"
+      },
+      "gas_price_kwh": {
+        "name": "Газ цена за kWh"
+      },
+      "gas_price_average_kwh": {
+        "name": "Газ средна цена за kWh"
+      }
+    },
+    "binary_sensor": {
+      "self_reading": {
+        "name": "Период за самоотчет"
+      },
+      "fetch_problem": {
+        "name": "Проблем с обновяването"
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Utility Hub",
+        "description": "Address of your Utility Hub and the API token from Settings → Integrations.",
+        "data": {
+          "url": "URL",
+          "token": "API token"
+        },
+        "data_description": {
+          "url": "e.g. https://utilities.example.lan"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API token",
+        "description": "Utility Hub at {url} rejected the token. Paste the current one.",
+        "data": {
+          "token": "API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Utility Hub",
+        "description": "New address or API token. Entities are kept.",
+        "data": {
+          "url": "URL",
+          "token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach Utility Hub (or it is older than 0.5).",
+      "invalid_auth": "The API token was rejected."
+    },
+    "abort": {
+      "already_configured": "This Utility Hub is already added.",
+      "reauth_successful": "Token updated.",
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Night tariff hours",
+        "description": "Used by the current electricity price. Summer hours apply during daylight saving time. Format HH:MM.",
+        "data": {
+          "night_winter_start": "Night starts (winter time)",
+          "night_winter_end": "Night ends (winter time)",
+          "night_summer_start": "Night starts (summer time)",
+          "night_summer_end": "Night ends (summer time)"
+        }
+      }
+    },
+    "error": {
+      "invalid_time": "Use HH:MM, e.g. 22:00"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "electricity_price_day": {
+        "name": "Electricity price day"
+      },
+      "electricity_price_night": {
+        "name": "Electricity price night"
+      },
+      "electricity_price_average": {
+        "name": "Electricity price average"
+      },
+      "electricity_price_current": {
+        "name": "Electricity price now"
+      },
+      "electricity_tariff": {
+        "name": "Electricity tariff",
+        "state": {
+          "day": "Day",
+          "night": "Night"
+        }
+      },
+      "gas_price": {
+        "name": "Gas price"
+      },
+      "gas_price_average": {
+        "name": "Gas price average"
+      },
+      "water_price": {
+        "name": "Water price"
+      },
+      "water_price_average": {
+        "name": "Water price average"
+      },
+      "year_cost": {
+        "name": "Cost this year"
+      },
+      "last_update": {
+        "name": "Last bill fetch"
+      },
+      "last_bill": {
+        "name": "Last bill"
+      },
+      "last_consumption": {
+        "name": "Last billed consumption"
+      },
+      "year_consumption": {
+        "name": "Consumption this year"
+      },
+      "electricity_price_day_kwh": {
+        "name": "Electricity price day per kWh"
+      },
+      "electricity_price_night_kwh": {
+        "name": "Electricity price night per kWh"
+      },
+      "electricity_price_average_kwh": {
+        "name": "Electricity price average per kWh"
+      },
+      "electricity_price_current_kwh": {
+        "name": "Electricity price now per kWh"
+      },
+      "gas_price_kwh": {
+        "name": "Gas price per kWh"
+      },
+      "gas_price_average_kwh": {
+        "name": "Gas price average per kWh"
+      }
+    },
+    "binary_sensor": {
+      "self_reading": {
+        "name": "Self-reading window"
+      },
+      "fetch_problem": {
+        "name": "Bill fetch problem"
+      }
+    }
+  }
+}

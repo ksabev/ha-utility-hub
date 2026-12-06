@@ -1,0 +1,14 @@
+{
+  "domain": "utility_hub",
+  "name": "Utility Hub",
+  "codeowners": [
+    "@ksabev"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/ksabev/ha-utility-hub",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/ksabev/ha-utility-hub/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}
